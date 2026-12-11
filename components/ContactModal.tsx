@@ -4,6 +4,8 @@ import { X, MessageCircle, Mail, Sun, Moon } from 'lucide-react';
 import { useState } from 'react';
 import { useTheme } from '@/lib/theme-context';
 import { useLanguage } from '@/lib/language-context';
+import { contactEmail, sitePath, whatsappLink } from '@/lib/site';
+import { marketingCopy } from '@/lib/marketing-copy';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -12,7 +14,7 @@ interface ContactModalProps {
 
 export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
   const { isLightMode, toggleTheme } = useTheme();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -133,7 +135,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
         {/* Sección 1: Contacto Instantáneo - WhatsApp */}
         <div className="mb-4">
           <a
-            href="https://wa.me/34675497068?text=Hola%20Guidodev,%20quiero%20empezar%20un%20proyecto."
+            href={whatsappLink(marketingCopy[language].whatsappWebMessage)}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-3 w-full py-4 px-6 rounded-xl font-semibold text-white bg-gradient-to-r from-[#ffbba8] to-[#67e2f0] hover:opacity-90 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
@@ -146,7 +148,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
         {/* Sección 2: Contacto Formal - Email */}
         <div className="mb-6">
           <a
-            href="mailto:contacto@guidodev.es"
+            href={`mailto:${contactEmail}`}
             className={`flex items-center justify-center gap-3 w-full py-3 px-6 rounded-xl font-medium border-2 transition-all duration-300 ${
               isLightMode
                 ? 'text-slate-900 border-slate-300 hover:border-[#67e2f0] hover:bg-slate-100'
@@ -266,6 +268,12 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                 {t.errorMessage || '✗ Hubo un error. Por favor, intenta de nuevo.'}
               </p>
             )}
+            <p className="text-sm">
+              {marketingCopy[language].form.notice}{' '}
+              <a className="underline underline-offset-2" href={sitePath(language, 'privacy')}>
+                {marketingCopy[language].privacy}
+              </a>
+            </p>
           </form>
         </div>
         </div>

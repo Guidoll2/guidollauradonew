@@ -2,17 +2,17 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/lib/language-context';
-import { useRegion } from '@/lib/region-context';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
+import { whatsappLink } from '@/lib/site';
+import { marketingCopy } from '@/lib/marketing-copy';
+import { regionNames, useRegion, type Region } from '@/lib/region-context';
 import { PricingCard } from './PricingCard';
 import { useTheme } from '@/lib/theme-context';
 import ContactModal from './ContactModal';
 
-export default function PricingSection() {
-  const { t } = useLanguage();
-  const { pricing } = useRegion();
+export default function PricingSection({ showRegionPicker = false }: { showRegionPicker?: boolean }) {
+  const { t, language } = useLanguage();
+  const { pricing, region, setRegion } = useRegion();
   const { isLightMode } = useTheme();
-  useScrollAnimation();
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
   // Características para Pack Presencia Express
@@ -52,6 +52,12 @@ export default function PricingSection() {
   ];
 
   // Definición de los 4 planes (De menor a mayor precio para crear escalón de entrada suave)
+  const customPrice = pricing?.prices.custom || '2500';
+  const formattedCustomPrice = new Intl.NumberFormat(language, {
+    style: 'currency', currency: pricing?.currency || 'EUR', maximumFractionDigits: 0,
+    currencyDisplay: region === 'EU' ? 'symbol' : 'code',
+  }).format(Number(customPrice.replace(/[.,]/g, '')));
+  const pricePrefix = { es: 'Desde', en: 'From', ca: 'Des de' }[language];
   const pricingPlans = [
     // Plan 1: Pack Presencia Express - Punto de entrada
     {
@@ -96,7 +102,7 @@ export default function PricingSection() {
     {
       title: t.proPackageTitle || 'Desarrollo Integral / Software a Medida',
       description: t.proPackageDescription || 'Soluciones complejas y escalables para proyectos únicos.',
-      price: pricing?.priceLabels.custom || 'Desde 2.500€',
+      price: `${pricePrefix} ${formattedCustomPrice}`,
       customizationText: t.personalCustomization || 'Proyectos personalizados según tus necesidades.',
       buttonText: t.startMyProject || 'Empezar mi Proyecto',
       features: [
@@ -120,7 +126,7 @@ export default function PricingSection() {
   ];
 
   return (
-    <section className={`w-full py-20 px-4 md:px-8 scroll-animation transition-colors duration-500 ${
+    <section className={`w-full py-20 px-4 md:px-8 transition-colors duration-500 ${
       isLightMode ? 'bg-slate-900' : 'bg-white'
     }`}>
       <div className="max-w-7xl mx-auto">
@@ -137,6 +143,18 @@ export default function PricingSection() {
             {t.pricingSectionSubtitle || 'Comienza con nuestros planes base, diseñados para convertir. Rápido, escalable y profesional.'}
           </p>
         </div>
+
+        {showRegionPicker && (
+          <label className="mb-8 flex items-center justify-center gap-3 font-medium">
+            {{ es: 'Región de precios', en: 'Pricing region', ca: 'Regió de preus' }[language]}
+            <select className="rounded border border-slate-400 px-2 py-1" value={region}
+              onChange={(event) => setRegion(event.target.value as Region)}>
+              {Object.entries(regionNames).map(([value, name]) => (
+                <option key={value} value={value}>{name}</option>
+              ))}
+            </select>
+          </label>
+        )}
 
         {/* Cuadrícula de Tarjetas de Precios - Ahora con 4 columnas */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 justify-items-center">
@@ -166,10 +184,10 @@ export default function PricingSection() {
             {t.needMoreFeatures || '¿Necesitas más funcionalidades? Contáctame para un presupuesto personalizado'}
           </p>
           <a
-            href="https://wa.me/34"
+            href={whatsappLink(marketingCopy[language].whatsappWebMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-[#67e2f0] hover:text-[#ffbba8] transition-colors duration-300 font-semibold"
+            className="inline-flex items-center gap-2 text-teal-700 hover:text-teal-900 transition-colors duration-300 font-semibold"
           >
             {t.contactWhatsApp || 'Contáctame por WhatsApp'} →
           </a>

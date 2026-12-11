@@ -2,6 +2,11 @@
 
 import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 import { Language } from '@/lib/types';
+import es from '@/public/locales/es.json';
+import en from '@/public/locales/en.json';
+import ca from '@/public/locales/ca.json';
+
+const fixedTranslations = { es, en, ca };
 
 interface LanguageContextType {
   language: Language;
@@ -34,7 +39,7 @@ const getDefaultLanguage = (): Language => {
   return 'es';
 };
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
+export function LanguageProvider({ children, fixedLanguage }: { children: ReactNode; fixedLanguage?: Language }) {
   const [language, setLanguage] = useState<Language>('es');
   const [t, setT] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState(true);
@@ -42,13 +47,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   // Detectar idioma inicial
   useEffect(() => {
+    if (fixedLanguage) return;
     const defaultLang = getDefaultLanguage();
     setLanguage(defaultLang);
     setIsMounted(true);
-  }, []);
+  }, [fixedLanguage]);
 
   // Cargar traducciones cuando cambia el idioma
   useEffect(() => {
+    if (fixedLanguage) return;
     const loadTranslations = async () => {
       try {
         setIsLoading(true);
@@ -56,7 +63,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         if (!res.ok) throw new Error('Failed to load translations');
         const data = await res.json();
         setT(data);
-      } catch (e) {
+      } catch {
         try {
           const res = await fetch('/locales/es.json');
           const data = await res.json();
@@ -69,7 +76,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       }
     };
     loadTranslations();
-  }, [language]);
+  }, [language, fixedLanguage]);
 
   const handleSetLanguage = (lang: Language) => {
     setLanguage(lang);
@@ -77,6 +84,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       localStorage.setItem('preferredLanguage', lang);
     }
   };
+
+  if (fixedLanguage) {
+    return (
+      <LanguageContext.Provider value={{ language: fixedLanguage, setLanguage: handleSetLanguage, t: fixedTranslations[fixedLanguage], isLoading: false }}>
+        {children}
+      </LanguageContext.Provider>
+    );
+  }
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage: handleSetLanguage, t, isLoading }}>

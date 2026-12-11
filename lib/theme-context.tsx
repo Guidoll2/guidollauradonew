@@ -10,8 +10,8 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [isLightMode, setIsLightMode] = useState(true);
+export function ThemeProvider({ children, initialLightMode = true }: { children: ReactNode; initialLightMode?: boolean }) {
+  const [isLightMode, setIsLightMode] = useState(initialLightMode);
 
   const toggleTheme = () => setIsLightMode(!isLightMode);
 

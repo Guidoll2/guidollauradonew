@@ -1,11 +1,14 @@
 "use client";
 
-import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
+import { createContext, useContext, useSyncExternalStore, ReactNode } from 'react';
+import euPricing from '@/public/locales/pricing-eu.json';
+import usPricing from '@/public/locales/pricing-us.json';
+import arPricing from '@/public/locales/pricing-ar.json';
 
 export type Region = 'AR' | 'US' | 'EU';
 
 interface PricingData {
-  region: Region;
+  region: string;
   currency: string;
   currencySymbol: string;
   prices: {
@@ -39,23 +42,7 @@ const regionNames: Record<Region, string> = {
 
 export { regionNames };
 
-const defaultPricing: PricingData = {
-  region: 'EU',
-  currency: 'EUR',
-  currencySymbol: '€',
-  prices: {
-    express: '199',
-    landing: '550',
-    professional: '1200',
-    custom: '2500',
-  },
-  priceLabels: {
-    express: '199€',
-    landing: '550€',
-    professional: '1.200€',
-    custom: 'Desde 2.500€',
-  },
-};
+const regionalPricing: Record<Region, PricingData> = { EU: euPricing, US: usPricing, AR: arPricing };
 
 const detectRegionFromBrowser = (): Region => {
   if (typeof window === 'undefined') return 'EU';
@@ -77,51 +64,30 @@ const detectRegionFromBrowser = (): Region => {
   return 'EU';
 };
 
-export function RegionProvider({ children }: { children: ReactNode }) {
-  const [region, setRegionState] = useState<Region>('EU');
-  const [pricing, setPricing] = useState<PricingData>(defaultPricing);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isMounted, setIsMounted] = useState(false);
-
-  // Detectar región inicial
-  useEffect(() => {
-    const detectedRegion = detectRegionFromBrowser();
-    setRegionState(detectedRegion);
-    setIsMounted(true);
-  }, []);
-
-  // Cargar precios cuando cambia la región
-  useEffect(() => {
-    const loadPricing = async () => {
-      try {
-        setIsLoading(true);
-        const res = await fetch(`/locales/pricing-${region.toLowerCase()}.json`);
-        if (!res.ok) throw new Error('Failed to load pricing');
-        const data = await res.json();
-        setPricing(data);
-      } catch (e) {
-        console.error('Error loading pricing:', e);
-        setPricing(defaultPricing);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    
-    if (isMounted) {
-      loadPricing();
-    }
-  }, [region, isMounted]);
-
-  const handleSetRegion = (newRegion: Region) => {
-    setRegionState(newRegion);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('userRegion', newRegion);
-    }
+function subscribeToRegion(callback: () => void) {
+  window.addEventListener('storage', callback);
+  window.addEventListener('pricing-region-change', callback);
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.removeEventListener('pricing-region-change', callback);
   };
+}
+
+function getServerRegion(): Region {
+  return 'EU';
+}
+
+function setRegion(region: Region) {
+  localStorage.setItem('userRegion', region);
+  window.dispatchEvent(new Event('pricing-region-change'));
+}
+
+export function RegionProvider({ children }: { children: ReactNode }) {
+  const region = useSyncExternalStore(subscribeToRegion, detectRegionFromBrowser, getServerRegion);
 
   return (
-    <RegionContext.Provider value={{ region, setRegion: handleSetRegion, pricing, isLoading }}>
-      {isMounted ? children : null}
+    <RegionContext.Provider value={{ region, setRegion, pricing: regionalPricing[region], isLoading: false }}>
+      {children}
     </RegionContext.Provider>
   );
 }

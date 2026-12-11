@@ -1,8 +1,9 @@
-import { ArrowUpRight, Globe2, Linkedin } from 'lucide-react';
+import { Linkedin } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { marketingCopy } from '@/lib/marketing-copy';
 import { languages, linkedinUrl, sitePath, type SitePage } from '@/lib/site';
 import type { Language } from '@/lib/types';
+import { AssistantOrb } from './AssistantOrb';
 
 const languageNames = { es: 'Español', en: 'English', ca: 'Català' };
 
@@ -14,18 +15,17 @@ export function SiteChrome({ locale, page, children }: { locale: Language; page:
     <div className="marketing">
       <a className="site-skip" href="#main">{copy.skip}</a>
       <header className="site-header">
-        <div className="site-wrap site-header-inner">
+        <div className="site-header-inner">
           <a className="site-brand" href={sitePath(locale)}>
-            <span className="site-monogram" aria-hidden="true">gl</span>
-            Guido Llauradó
+            <AssistantOrb compact />
+            {copy.brand}
           </a>
-          <nav className="site-nav" aria-label={copy.nav[0]}>
-            <a href={`${home}#services`}>{copy.nav[0]}</a>
+          <nav className="site-nav" aria-label={copy.navLabel}>
+            <a href={`${home}#assistant`}>{copy.nav[0]}</a>
             <a href={`${home}#projects`}>{copy.nav[1]}</a>
-            <a href={`${home}#contact`}>{copy.nav[2]} <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <a href={`${home}#profile`}>{copy.nav[2]}</a>
           </nav>
           <nav className="site-languages" aria-label={copy.language}>
-            <Globe2 size={16} aria-hidden="true" />
             {languages.map((language) => (
               <a key={language} href={sitePath(language, page)} hrefLang={language} lang={language}
                 aria-label={languageNames[language]} aria-current={language === locale ? 'page' : undefined}>
@@ -38,14 +38,11 @@ export function SiteChrome({ locale, page, children }: { locale: Language; page:
       <main id="main" tabIndex={-1}>{children}</main>
       <footer className="site-footer">
         <div className="site-wrap site-footer-inner">
-          <a className="site-brand" href={sitePath(locale)}>
-            <span className="site-monogram" aria-hidden="true">gl</span>
-            Guido Llauradó
-          </a>
+          <span>Guido Llauradó <span aria-hidden="true">·</span> Catalunya</span>
           <div className="site-footer-links">
             <a href={sitePath(locale, 'web')}>{copy.web}</a>
             <a href={sitePath(locale, 'privacy')}>{copy.privacy}</a>
-            <a href={linkedinUrl}><Linkedin size={16} aria-hidden="true" /> LinkedIn</a>
+            <a href={linkedinUrl}><Linkedin size={15} aria-hidden="true" /> LinkedIn</a>
           </div>
         </div>
       </footer>

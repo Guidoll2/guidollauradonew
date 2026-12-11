@@ -20,7 +20,6 @@ export default function FloatingAssistant() {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
-  const [emailSent, setEmailSent] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const chatContainerRef = useRef<HTMLDivElement>(null);
 
@@ -51,7 +50,7 @@ export default function FloatingAssistant() {
         },
       ]);
     }
-  }, [isOpen, t.assistantWelcome]);
+  }, [isOpen, messages.length, t.assistantWelcome]);
 
   const sendMessage = async () => {
     if (!input.trim() || isLoading) return;
@@ -66,10 +65,6 @@ export default function FloatingAssistant() {
     // Contar mensajes del usuario
     const userMessageCount = newMessages.filter(m => m.role === 'user').length;
     
-    // Mostrar que se envió email en mensaje 6 o superior
-    if (userMessageCount >= 6 && !emailSent) {
-      setEmailSent(true);
-    }
 
     try {
       const response = await fetch('/api/openai-assistant', {
@@ -107,7 +102,7 @@ export default function FloatingAssistant() {
                   assistantMessage += parsed.text;
                   setMessages([...newMessages, { role: 'assistant', content: assistantMessage }]);
                 }
-              } catch (e) {
+              } catch {
                 // Ignorar errores de parsing
               }
             }
@@ -274,26 +269,6 @@ export default function FloatingAssistant() {
             className="flex-1 overflow-y-auto p-5 space-y-3 scrollbar-thin"
             style={{ background: colors.panelBg }}
           >
-            {/* Indicador de email enviado */}
-            {emailSent && (
-              <div className="flex justify-center my-2">
-                <div 
-                  className="text-xs px-4 py-2.5 rounded-full flex items-center gap-2"
-                  style={{
-                    background: isLightMode ? '#ECFDF5' : '#064E3B',
-                    border: `1px solid ${isLightMode ? '#A7F3D0' : '#047857'}`,
-                    color: isLightMode ? '#065F46' : '#A7F3D0'
-                  }}
-                >
-                  <span 
-                    className="w-1.5 h-1.5 rounded-full animate-pulse" 
-                    style={{ background: isLightMode ? '#10B981' : '#34D399' }}
-                  />
-                  {t.assistantEmailSent || 'Guido recibirá un resumen de esta conversación'}
-                </div>
-              </div>
-            )}
-
             {messages.map((msg, idx) => (
               <div
                 key={idx}

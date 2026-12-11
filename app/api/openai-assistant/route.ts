@@ -25,14 +25,14 @@ export async function POST(request: Request) {
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       const send = (payload: string) => controller.enqueue(encoder.encode(`data: ${payload}\n\n`));
-      const key = process.env.GOOGLE_AI_API_KEY;
+      const key = process.env.GOOGLE_AI_API_KEY || process.env.GEMINI_API_KEY;
       const signal = AbortSignal.any([request.signal, disconnect.signal, AbortSignal.timeout(22000)]);
       let answered = false;
 
       try {
         if (key) {
           const model = new GoogleGenerativeAI(key).getGenerativeModel({
-            model: process.env.GOOGLE_AI_MODEL || 'gemini-2.5-flash',
+            model: process.env.GOOGLE_AI_MODEL || 'gemini-3.5-flash-lite',
             systemInstruction: assistantInstruction(locale),
             generationConfig: { temperature: 0.35, maxOutputTokens: 1100 },
           });

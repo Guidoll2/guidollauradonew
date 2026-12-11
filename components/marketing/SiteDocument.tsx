@@ -1,3 +1,4 @@
+import { consulting } from '@/lib/consulting-copy';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { marketingCopy } from '@/lib/marketing-copy';
@@ -10,10 +11,10 @@ export function SiteDocument({ locale, children }: { locale: Language; children:
 
 export function siteMetadata(locale: Language, page: SitePage = 'home'): Metadata {
   const copy = marketingCopy[locale];
-  const title = `${{ home: copy.title, web: copy.webTitle, privacy: copy.privacy }[page]} | Guido Llauradó`;
-  const description = { home: copy.description, web: copy.webIntro, privacy: copy.privacyCopy[0] }[page];
+  const title = `${{ home: consulting[locale].title, web: copy.webTitle, privacy: copy.privacy }[page]} | Guido Llauradó`;
+  const description = { home: consulting[locale].intro, web: copy.webIntro, privacy: copy.privacyCopy[0] }[page];
   const url = sitePath(locale, page);
-  const images = [{ url: '/social-ai.jpg', width: 1200, height: 630, alt: copy.title }];
+  const images = [{ url: '/social-consulting.jpg', width: 1200, height: 630, alt: 'Guido Llauradó' }];
 
   return {
     metadataBase: siteUrl,

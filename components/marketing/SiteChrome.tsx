@@ -3,12 +3,13 @@ import type { ReactNode } from 'react';
 import { marketingCopy } from '@/lib/marketing-copy';
 import { languages, linkedinUrl, sitePath, type SitePage } from '@/lib/site';
 import type { Language } from '@/lib/types';
-import { AssistantOrb } from './AssistantOrb';
+import { consulting } from '@/lib/consulting-copy';
 
 const languageNames = { es: 'Español', en: 'English', ca: 'Català' };
 
 export function SiteChrome({ locale, page, children }: { locale: Language; page: SitePage; children: ReactNode }) {
   const copy = marketingCopy[locale];
+  const { nav } = consulting[locale];
   const home = page === 'home' ? '' : sitePath(locale);
 
   return (
@@ -17,13 +18,13 @@ export function SiteChrome({ locale, page, children }: { locale: Language; page:
       <header className="site-header">
         <div className="site-header-inner">
           <a className="site-brand" href={sitePath(locale)}>
-            <AssistantOrb compact />
-            {copy.brand}
+            Guido Llauradó
           </a>
           <nav className="site-nav" aria-label={copy.navLabel}>
-            <a href={`${home}#assistant`}>{copy.nav[0]}</a>
-            <a href={`${home}#projects`}>{copy.nav[1]}</a>
-            <a href={`${home}#profile`}>{copy.nav[2]}</a>
+            <a href={`${home}#services`}>{nav[0]}</a>
+            <a href={`${home}#projects`}>{nav[1]}</a>
+            <a href={`${home}#profile`}>{nav[2]}</a>
+            <a href={`${home}#contact`}>{nav[3]}</a>
           </nav>
           <nav className="site-languages" aria-label={copy.language}>
             {languages.map((language) => (
@@ -38,7 +39,7 @@ export function SiteChrome({ locale, page, children }: { locale: Language; page:
       <main id="main" tabIndex={-1}>{children}</main>
       <footer className="site-footer">
         <div className="site-wrap site-footer-inner">
-          <span>Guido Llauradó <span aria-hidden="true">·</span> Catalunya</span>
+          <span>Guido Llauradó <span aria-hidden="true">·</span> {locale === 'en' ? 'Catalonia' : locale === 'es' ? 'Cataluña' : 'Catalunya'}</span>
           <div className="site-footer-links">
             <a href={sitePath(locale, 'web')}>{copy.web}</a>
             <a href={sitePath(locale, 'privacy')}>{copy.privacy}</a>

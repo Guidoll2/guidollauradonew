@@ -195,7 +195,7 @@ export function ServiceChat({ locale, privacyLabel, contactLabel }: {
         )}
         <div className="assistant-footnote">
           <a href={sitePath(locale, 'privacy')} title={privacyLabel}>{copy.privacy}</a>
-          <a href="#contact" onClick={() => document.querySelector<HTMLDetailsElement>('#contact')?.setAttribute('open', '')}>{contactLabel}<ArrowUpRight size={13} aria-hidden="true" /></a>
+          <a href="#contact">{contactLabel}<ArrowUpRight size={13} aria-hidden="true" /></a>
         </div>
       </div>
     </section>

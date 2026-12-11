@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
     await transporter.sendMail({
       from: { name: 'Contacto Portfolio', address: process.env.SMTP_FROM || user },
       to: process.env.ADMIN_EMAIL || contactEmail,
-      subject: company ? `Nueva consulta de IA de ${name}` : `Nuevo mensaje de ${name}`,
+      subject: company ? `Nueva consulta profesional de ${name}` : `Nuevo mensaje de ${name}`,
       html: getContactEmailTemplate({
         name,
         email,

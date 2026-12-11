@@ -17,7 +17,7 @@ export const chatCopy = {
     guide: 'Respuesta de la guía de servicios',
     privacy: 'Evita compartir información confidencial.',
     user: 'Tú',
-    suggestions: ['¿Qué puedo automatizar?', '¿Cómo sería un piloto?', '¿Cuánto puede costar?'],
+    suggestions: ['¿Qué puedo automatizar?', '¿Cómo funciona la consultoría mensual?', '¿Cuánto puede costar?'],
   },
   en: {
     title: 'Services assistant',
@@ -31,7 +31,7 @@ export const chatCopy = {
     guide: 'Answer from the service guide',
     privacy: 'Please leave out confidential information.',
     user: 'You',
-    suggestions: ['What can I automate?', 'How does a pilot work?', 'What might it cost?'],
+    suggestions: ['What can I automate?', 'How does monthly consulting work?', 'What might it cost?'],
   },
   ca: {
     title: 'Assistent de serveis',
@@ -45,6 +45,6 @@ export const chatCopy = {
     guide: 'Resposta de la guia de serveis',
     privacy: 'Evita compartir informació confidencial.',
     user: 'Tu',
-    suggestions: ['Què puc automatitzar?', 'Com seria una prova pilot?', 'Quant pot costar?'],
+    suggestions: ['Què puc automatitzar?', 'Com funciona la consultoria mensual?', 'Quant pot costar?'],
   },
 } satisfies Record<Language, Record<string, string | string[]>>;

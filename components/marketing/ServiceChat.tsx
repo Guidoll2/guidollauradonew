@@ -1,11 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
-import { ArrowUp, ArrowUpRight, RotateCcw } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, MessageCircle, RotateCcw } from 'lucide-react';
 import { chatCopy, chatHistoryLimit, chatMessageLimit, type ChatMessage } from '@/lib/service-chat';
 import { sitePath } from '@/lib/site';
 import type { Language } from '@/lib/types';
-import { AssistantOrb } from './AssistantOrb';
 
 type TranscriptMessage = ChatMessage & { guide?: boolean };
 
@@ -142,7 +141,7 @@ export function ServiceChat({ locale, privacyLabel, contactLabel }: {
     <section className="assistant-window" id="assistant" aria-labelledby="assistant-title">
       <header className="assistant-toolbar">
         <div className="assistant-title">
-          <AssistantOrb compact />
+          <span className="assistant-toolbar-icon" aria-hidden="true"><MessageCircle size={16} strokeWidth={1.6} /></span>
           <h2 id="assistant-title">{copy.title}</h2>
         </div>
         {hasMessages && (

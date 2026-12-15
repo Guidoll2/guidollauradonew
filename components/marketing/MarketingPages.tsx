@@ -1,76 +1,67 @@
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Mail, MessageCircle } from 'lucide-react';
 import { consulting } from '@/lib/consulting-copy';
 import { marketingCopy } from '@/lib/marketing-copy';
 import { contactEmail, sitePath, whatsappLink } from '@/lib/site';
 import type { Language } from '@/lib/types';
+import { HomeHero, HomeMaintenance, HomeProjects, HomeServices } from './HomeSections';
 import { InquiryForm } from './InquiryForm';
 import { ServiceChat } from './ServiceChat';
 import { SiteChrome } from './SiteChrome';
 
-const cases = [
-  { name: 'Kalmi', image: '/kalmi.png' },
-  { name: 'OneMore', image: '/onemore.png' },
-  { name: 'CuatroGranos', image: '/cuatrogranos.png' },
-];
-
 export function MarketingHome({ locale }: { locale: Language }) {
   const d = consulting[locale];
   const copy = marketingCopy[locale];
+
   return (
     <SiteChrome locale={locale} page="home">
-      <section className="site-wrap editorial-hero">
-        <div>
-          <p className="editorial-label">{d.title}</p>
-          <h1>{d.headline}</h1>
-          <p className="editorial-intro">{d.intro}</p>
-          <div className="editorial-actions">
-            <a className="site-button" href="#contact">{d.cta}<ArrowUpRight size={16} aria-hidden="true" /></a>
-            <a href="#projects">{d.nav[1]} ↗</a>
-          </div>
-          <p className="editorial-location">{d.location}</p>
-        </div>
-        <Image src="/profilepro.png" alt="Guido Llauradó" width={720} height={480} sizes="(max-width: 700px) 90vw, 35vw" preload />
-      </section>
-      <section id="services" className="site-wrap editorial-section">
-        <h2>{d.services}</h2>
-        <dl className="editorial-services">
-          {d.situations.map(([situation, title, description]) => (
-            <div key={title}><dt><span>{title}</span>{situation}</dt><dd>{description}</dd></div>
-          ))}
-        </dl>
-      </section>
-      <section className="editorial-ongoing">
-        <div className="site-wrap editorial-split">
-          <h2>{d.ongoing}</h2>
-          <div><p>{d.agreement}</p><a href="#contact">{d.cta} ↗</a></div>
-        </div>
-      </section>
-      <section id="projects" className="site-wrap editorial-section">
-        <h2>{copy.projects}</h2>
-        {[1, 2, 0].map((index) => (
-          <article className="editorial-case" key={cases[index].name}>
-            <Image src={cases[index].image} alt={cases[index].name} width={1920} height={1080} sizes="(max-width: 700px) 90vw, 45vw" />
-            <div>
-              <p className="editorial-label">{copy.work[index].category}</p>
-              <h3>{cases[index].name}</h3>
-              <dl><dt>{d.challenge}</dt><dd>{copy.work[index].problem}</dd><dt>{d.delivered}</dt><dd>{copy.work[index].result}</dd></dl>
+      <HomeHero locale={locale} />
+      <HomeServices locale={locale} />
+      <HomeMaintenance locale={locale} />
+      <HomeProjects locale={locale} />
+      <section id="profile" className="site-section studio-profile" aria-labelledby="profile-title">
+        <div className="site-wrap site-split">
+          <h2 className="site-heading" id="profile-title">{d.nav[2]}</h2>
+          <div className="profile-copy">
+            <p className="profile-bio">{d.bio}</p>
+            <p>{d.job}</p>
+            <div className="profile-method">
+              <h3>{d.method}</h3>
+              <p>{d.steps}</p>
             </div>
-          </article>
-        ))}
+          </div>
+        </div>
       </section>
-      <section id="profile" className="site-wrap editorial-section editorial-split">
-        <h2>{d.nav[2]}</h2><div><p>{d.bio}</p><p>{d.job}</p><h3>{d.method}</h3><p>{d.steps}</p></div>
+      <section className="site-section" aria-labelledby="faq-title">
+        <div className="site-wrap site-split">
+          <h2 className="site-heading" id="faq-title">{d.faq}</h2>
+          <div className="site-disclosures">
+            {d.questions.map(([question, answer]) => (
+              <details key={question}>
+                <summary>{question}<ChevronDown size={18} strokeWidth={1.6} aria-hidden="true" /></summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
       </section>
-      <section className="site-wrap editorial-section editorial-split">
-        <h2>{d.faq}</h2><div className="editorial-faq">{d.questions.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
-      </section>
-      <section id="contact" className="editorial-contact">
-        <div className="site-wrap editorial-split">
-          <div><h2>{d.cta}</h2><div className="editorial-actions"><a href={`mailto:${contactEmail}`}>{copy.emailLabel} ↗</a><a href={whatsappLink(copy.whatsappMessage)}>WhatsApp ↗</a></div></div>
+      <section id="contact" className="site-section studio-contact" aria-labelledby="contact-title">
+        <div className="site-wrap site-split">
+          <div>
+            <h2 className="site-heading" id="contact-title">{d.cta}</h2>
+            <div className="contact-links">
+              <a className="site-outline-link" href={`mailto:${contactEmail}`}><Mail size={17} strokeWidth={1.6} aria-hidden="true" />{copy.emailLabel}<ArrowUpRight size={14} strokeWidth={1.7} aria-hidden="true" /></a>
+              <a className="site-outline-link" href={whatsappLink(copy.whatsappMessage)}><MessageCircle size={17} strokeWidth={1.6} aria-hidden="true" />WhatsApp<ArrowUpRight size={14} strokeWidth={1.7} aria-hidden="true" /></a>
+            </div>
+          </div>
           <div>
             <InquiryForm copy={copy.form} privacyHref={sitePath(locale, 'privacy')} privacyLabel={copy.privacy} />
-            <details className="editorial-assistant"><summary>{d.assist}</summary><ServiceChat locale={locale} privacyLabel={copy.privacy} contactLabel={copy.contact} /></details>
+            <div className="site-disclosures contact-assistant">
+              <details>
+                <summary>{d.assist}<ChevronDown size={18} strokeWidth={1.6} aria-hidden="true" /></summary>
+                <ServiceChat locale={locale} privacyLabel={copy.privacy} contactLabel={copy.contact} />
+              </details>
+            </div>
           </div>
         </div>
       </section>
@@ -81,15 +72,23 @@ export function MarketingHome({ locale }: { locale: Language }) {
 export function WebPage({ locale }: { locale: Language }) {
   const copy = marketingCopy[locale];
   const d = consulting[locale];
+
   return (
     <SiteChrome locale={locale} page="web">
-      <section className="site-wrap site-section site-subpage">
-        <p className="editorial-label">{d.title}</p>
-        <h1>{copy.webTitle}</h1>
-        <p className="site-lead">{copy.webIntro}</p>
-        <div className="editorial-actions">
-          <a className="site-button" href={`${sitePath(locale)}#contact`}>{d.cta}</a>
-          <a href={`${sitePath(locale)}#projects`}>{d.nav[1]} ↗</a>
+      <section className="studio-aura web-hero" aria-labelledby="web-title">
+        <div className="site-wrap web-hero-inner">
+          <div>
+            <p className="site-eyebrow"><span className="studio-status-dot" aria-hidden="true" />{d.title}</p>
+            <h1 className="site-display" id="web-title">{copy.webTitle}</h1>
+            <p className="site-lead">{copy.webIntro}</p>
+            <div className="site-actions">
+              <a className="site-button" href={`${sitePath(locale)}#contact`}>{d.cta}<ArrowUpRight size={17} strokeWidth={1.7} aria-hidden="true" /></a>
+              <a className="site-text-link" href={`${sitePath(locale)}#projects`}>{d.nav[1]}<ArrowUpRight size={16} strokeWidth={1.7} aria-hidden="true" /></a>
+            </div>
+          </div>
+          <figure className="web-preview">
+            <Image src="/kalmi.png" alt="Kalmi" width={1920} height={1080} sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1200px) 48vw, 550px" preload />
+          </figure>
         </div>
       </section>
     </SiteChrome>
@@ -101,14 +100,16 @@ export function PrivacyPage({ locale }: { locale: Language }) {
 
   return (
     <SiteChrome locale={locale} page="privacy">
-      <article className="site-wrap site-section site-subpage">
-        <h1>{copy.privacy}</h1>
-        <p>{copy.chatPrivacy}</p>
-        {copy.privacyCopy.map((paragraph, index) => (
-          <p key={paragraph}>
-            {paragraph}{index === copy.privacyCopy.length - 1 && <> <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</>}
-          </p>
-        ))}
+      <article className="site-wrap site-section privacy-page">
+        <h1 className="site-display">{copy.privacy}</h1>
+        <div className="privacy-copy">
+          <p>{copy.chatPrivacy}</p>
+          {copy.privacyCopy.map((paragraph, index) => (
+            <p key={paragraph}>
+              {paragraph}{index === copy.privacyCopy.length - 1 && <> <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</>}
+            </p>
+          ))}
+        </div>
       </article>
     </SiteChrome>
   );

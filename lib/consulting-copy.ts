@@ -1,3 +1,31 @@
+export const maintenanceCopy = {
+  es: {
+    intro: 'Me ocupo del alojamiento, el SSL, las actualizaciones y el soporte.',
+    plans: [
+      { name: 'Básico', price: 'Desde 20 €/mes + IVA.', description: 'Para landings y webs sencillas. Alojamiento gestionado, seguridad y pequeños cambios de contenido.' },
+      { name: 'Avanzado', price: 'Desde 50 €/mes + IVA.', description: 'Cuota según el alcance de tu tienda o software a medida. Incluye monitorización de servidores y bases de datos, copias de seguridad y soporte prioritario.' },
+    ],
+  },
+  en: {
+    intro: 'I handle hosting, SSL, updates and support.',
+    plans: [
+      { name: 'Basic', price: 'From €20/month + VAT.', description: 'For landing pages and simple sites. Managed hosting, security and minor content updates.' },
+      { name: 'Advanced', price: 'From €50/month + VAT.', description: 'The fee depends on the scope of your shop or custom software. Includes server and database monitoring, backups and priority technical support.' },
+    ],
+  },
+  ca: {
+    intro: 'M’encarrego de l’allotjament, l’SSL, les actualitzacions i el suport.',
+    plans: [
+      { name: 'Bàsic', price: 'Des de 20 €/mes + IVA.', description: 'Per a landings i webs senzilles. Allotjament gestionat, seguretat i petits canvis de contingut.' },
+      { name: 'Avançat', price: 'Des de 50 €/mes + IVA.', description: 'Quota segons l’abast de la botiga o del programari a mida. Inclou monitoratge de servidors i bases de dades, còpies de seguretat i suport tècnic prioritari.' },
+    ],
+  },
+};
+
+function maintenanceAgreement({ intro, plans }: typeof maintenanceCopy.es) {
+  return [intro, ...plans.map(({ name, price, description }) => `${name} · ${price} ${description}`)].join(' ');
+}
+
 export const consulting = {
   es: {
     title: 'Desarrollador web independiente',
@@ -14,9 +42,7 @@ export const consulting = {
       ['Quiero empezar a vender por internet', 'Tiendas online para España', 'Configuro catálogo, pagos y envíos según cómo vendes.'],
     ],
     ongoing: 'Mantenimiento mensual opcional',
-    agreement: 'Me ocupo del alojamiento, el SSL, las actualizaciones y el soporte. '
-      + 'Básico · Desde 20 €/mes + IVA. Para landings y webs sencillas. Alojamiento gestionado, seguridad y pequeños cambios de contenido. '
-      + 'Avanzado · Desde 50 €/mes + IVA. Cuota según el alcance de tu tienda o software a medida. Incluye monitorización de servidores y bases de datos, copias de seguridad y soporte prioritario.',
+    agreement: maintenanceAgreement(maintenanceCopy.es),
     bio: 'Soy Guido Llauradó, desarrollador full stack.',
     job: 'Actualmente trabajo en Concentrix, donde doy soporte técnico a desarrolladores que utilizan Google Maps Platform. Trabajo en español e inglés.',
     method: 'Cómo trabajo',
@@ -46,9 +72,7 @@ export const consulting = {
       ['I want to start selling online', 'Online shops for Spain', 'I set up your catalogue, payments and shipping around how you sell.'],
     ],
     ongoing: 'Optional monthly maintenance',
-    agreement: 'I handle hosting, SSL, updates and support. '
-      + 'Basic · From €20/month + VAT. For landing pages and simple sites. Managed hosting, security and minor content updates. '
-      + 'Advanced · From €50/month + VAT. The fee depends on the scope of your shop or custom software. Includes server and database monitoring, backups and priority technical support.',
+    agreement: maintenanceAgreement(maintenanceCopy.en),
     bio: 'I’m Guido Llauradó, a full-stack developer.',
     job: 'I currently work at Concentrix, providing technical support to developers using Google Maps Platform. I work in English and Spanish.',
     method: 'How I work',
@@ -78,9 +102,7 @@ export const consulting = {
       ['Vull començar a vendre per internet', 'Botigues en línia per a Espanya', 'Configuro el catàleg, els pagaments i els enviaments segons com vens.'],
     ],
     ongoing: 'Manteniment mensual opcional',
-    agreement: 'M’encarrego de l’allotjament, l’SSL, les actualitzacions i el suport. '
-      + 'Bàsic · Des de 20 €/mes + IVA. Per a landings i webs senzilles. Allotjament gestionat, seguretat i petits canvis de contingut. '
-      + 'Avançat · Des de 50 €/mes + IVA. Quota segons l’abast de la botiga o del programari a mida. Inclou monitoratge de servidors i bases de dades, còpies de seguretat i suport tècnic prioritari.',
+    agreement: maintenanceAgreement(maintenanceCopy.ca),
     bio: 'Soc en Guido Llauradó, desenvolupador full stack.',
     job: 'Actualment treballo a Concentrix, on dono suport tècnic a desenvolupadors que utilitzen Google Maps Platform. Treballo en castellà i anglès.',
     method: 'Com treballo',

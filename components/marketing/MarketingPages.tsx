@@ -3,7 +3,9 @@ import { ArrowUpRight, ChevronDown, Mail, MessageCircle } from 'lucide-react';
 import { consulting } from '@/lib/consulting-copy';
 import { marketingCopy } from '@/lib/marketing-copy';
 import { contactEmail, sitePath, whatsappLink } from '@/lib/site';
+import { studioCopy } from '@/lib/studio-copy';
 import type { Language } from '@/lib/types';
+import { FounderNote } from './FounderNote';
 import { HomeHero, HomeMaintenance, HomeProjects, HomeServices } from './HomeSections';
 import { InquiryForm } from './InquiryForm';
 import { ServiceChat } from './ServiceChat';
@@ -21,7 +23,10 @@ export function MarketingHome({ locale }: { locale: Language }) {
       <HomeProjects locale={locale} />
       <section id="profile" className="site-section studio-profile" aria-labelledby="profile-title">
         <div className="site-wrap site-split">
-          <h2 className="site-heading" id="profile-title">{d.nav[2]}</h2>
+          <div>
+            <p className="section-index studio-meta" aria-hidden="true">04 /</p>
+            <h2 className="site-heading" id="profile-title">{d.nav[2]}</h2>
+          </div>
           <div className="profile-copy">
             <p className="profile-bio">{d.bio}</p>
             <p>{d.job}</p>
@@ -32,9 +37,12 @@ export function MarketingHome({ locale }: { locale: Language }) {
           </div>
         </div>
       </section>
-      <section className="site-section" aria-labelledby="faq-title">
+      <section className="site-section studio-faq" aria-labelledby="faq-title">
         <div className="site-wrap site-split">
-          <h2 className="site-heading" id="faq-title">{d.faq}</h2>
+          <div>
+            <p className="section-index studio-meta" aria-hidden="true">05 /</p>
+            <h2 className="site-heading" id="faq-title">{d.faq}</h2>
+          </div>
           <div className="site-disclosures">
             {d.questions.map(([question, answer]) => (
               <details key={question}>
@@ -48,7 +56,9 @@ export function MarketingHome({ locale }: { locale: Language }) {
       <section id="contact" className="site-section studio-contact" aria-labelledby="contact-title">
         <div className="site-wrap site-split">
           <div>
+            <p className="section-index studio-meta" aria-hidden="true">06 / {d.nav[3]}</p>
             <h2 className="site-heading" id="contact-title">{d.cta}</h2>
+            <FounderNote message={studioCopy[locale].founder} />
             <div className="contact-links">
               <a className="site-outline-link" href={`mailto:${contactEmail}`}><Mail size={17} strokeWidth={1.6} aria-hidden="true" />{copy.emailLabel}<ArrowUpRight size={14} strokeWidth={1.7} aria-hidden="true" /></a>
               <a className="site-outline-link" href={whatsappLink(copy.whatsappMessage)}><MessageCircle size={17} strokeWidth={1.6} aria-hidden="true" />WhatsApp<ArrowUpRight size={14} strokeWidth={1.7} aria-hidden="true" /></a>

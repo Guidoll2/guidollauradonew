@@ -1,12 +1,20 @@
 import { consulting } from '@/lib/consulting-copy';
 import type { Metadata } from 'next';
+import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import { marketingCopy } from '@/lib/marketing-copy';
 import { languages, sitePath, siteUrl, type SitePage } from '@/lib/site';
 import type { Language } from '@/lib/types';
 
+const inter = localFont({
+  src: '../../app/fonts/inter-latin.woff2',
+  weight: '400 700',
+  variable: '--studio-font',
+  display: 'swap',
+});
+
 export function SiteDocument({ locale, children }: { locale: Language; children: ReactNode }) {
-  return <html lang={locale}><body>{children}</body></html>;
+  return <html lang={locale} className={inter.variable}><body>{children}</body></html>;
 }
 
 export function siteMetadata(locale: Language, page: SitePage = 'home'): Metadata {

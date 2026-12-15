@@ -32,25 +32,15 @@ export default function PalantirOrb({
 
   // Paleta de colores adaptativos
   const theme = isLightMode ? {
-    primary: [30, 64, 175],      // Blue 900
-    secondary: [59, 130, 246],   // Blue 500
-    accent: [96, 165, 250],      // Blue 400
-    glow: 'rgba(59, 130, 246, 0.25)',
-    glowHover: 'rgba(59, 130, 246, 0.4)',
-    gradient: 'radial-gradient(circle at 35% 35%, rgba(147, 197, 253, 0.9), rgba(59, 130, 246, 0.7), rgba(30, 64, 175, 0.85))',
-    highlight: 'rgba(255, 255, 255, 0.6)',
+    glow: 'rgba(56, 189, 248, 0.16)',
+    gradient: 'radial-gradient(circle at 32% 26%, #ffffff, #e1f4fd 38%, #a8d7ed 75%, #79b5d3)',
     particleColor: 'rgba(255, 255, 255, 0.7)',
-    border: 'rgba(255, 255, 255, 0.4)',
+    border: '#c4e3f0',
   } : {
-    primary: [255, 187, 168],    // Coral
-    secondary: [103, 226, 240],  // Cyan
-    accent: [167, 243, 208],     // Emerald
-    glow: 'rgba(255, 187, 168, 0.2)',
-    glowHover: 'rgba(103, 226, 240, 0.3)',
-    gradient: 'radial-gradient(circle at 35% 35%, rgba(167, 243, 208, 0.5), rgba(103, 226, 240, 0.6), rgba(255, 187, 168, 0.7))',
-    highlight: 'rgba(255, 255, 255, 0.4)',
+    glow: 'rgba(248, 131, 121, 0.18)',
+    gradient: 'radial-gradient(circle at 32% 26%, #fff8f8, #f8d3ce 38%, #d89c93 75%, #a96d68)',
     particleColor: 'rgba(255, 255, 255, 0.6)',
-    border: 'rgba(255, 255, 255, 0.2)',
+    border: '#edbdb7',
   };
 
   // Particle system para el movimiento interno
@@ -67,7 +57,7 @@ export default function PalantirOrb({
   // Inicializar partículas
   useEffect(() => {
     const particleCount = 12;
-    particlesRef.current = Array.from({ length: particleCount }, (_, i) => ({
+    particlesRef.current = Array.from({ length: particleCount }, () => ({
       x: Math.random() * size,
       y: Math.random() * size,
       vx: (Math.random() - 0.5) * 0.3,
@@ -85,6 +75,7 @@ export default function PalantirOrb({
 
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const animate = () => {
       timeRef.current += 0.008; // Velocidad muy lenta
@@ -144,7 +135,7 @@ export default function PalantirOrb({
         ctx.restore();
       });
 
-      animationRef.current = requestAnimationFrame(animate);
+      if (!motionPreference.matches) animationRef.current = requestAnimationFrame(animate);
     };
 
     animate();
@@ -158,6 +149,7 @@ export default function PalantirOrb({
 
   return (
     <button
+      type="button"
       onClick={onClick}
       className={`group relative ${className}`}
       style={{ 
@@ -177,24 +169,11 @@ export default function PalantirOrb({
         }}
       />
 
-      {/* Halo medio - glow constante */}
-      <div 
-        className="absolute inset-0 rounded-full blur-xl opacity-60"
-        style={{ 
-          background: theme.glow,
-          transform: 'scale(1.4)',
-        }}
-      />
-
       {/* Contenedor principal del orbe */}
       <div 
         className="relative w-full h-full rounded-full overflow-hidden transition-all duration-500 ease-out group-hover:scale-105 group-active:scale-95"
         style={{
-          boxShadow: `
-            0 0 0 1px ${theme.border},
-            0 8px 32px ${theme.glow},
-            inset 0 1px 0 ${theme.highlight}
-          `,
+          border: `1px solid ${theme.border}`,
         }}
       >
         {/* Canvas de partículas - movimiento interno */}
@@ -244,7 +223,7 @@ export default function PalantirOrb({
         <div 
           className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-30"
           style={{
-            border: `2px solid ${isLightMode ? 'rgba(59, 130, 246, 0.6)' : 'rgba(103, 226, 240, 0.6)'}`,
+            border: `1px solid ${theme.border}`,
             animation: 'pulse-border 3s ease-in-out infinite',
           }}
         />

@@ -78,26 +78,6 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #67e2f0 0%, #ffbba8 100%);
-  border-radius: 10px;
-  box-shadow: 0 0 12px rgba(103, 226, 240, 0.4);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #67e2f0 0%, #ffbba8 100%);
-  box-shadow: 0 0 16px rgba(103, 226, 240, 0.6), 0 0 24px rgba(255, 187, 168, 0.4);
-}
-
 /* Radial Glow Effect */
 .radial-glow {
   background: radial-gradient(
@@ -169,24 +149,6 @@ html {
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #67e2f0 , #ffbba8);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #67e2f0 , #ffbba8);
 }
 
 /* Intersection Observer fade in animation */

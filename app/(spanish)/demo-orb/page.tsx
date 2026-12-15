@@ -1,4 +1,5 @@
 import PalantirOrbDemo from '@/components/PalantirOrbDemo';
+import '../../marketing-demo.css';
 
 export const metadata = {
   title: 'Palantír Orb Demo | Guido Llauradó',

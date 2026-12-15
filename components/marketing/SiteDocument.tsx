@@ -13,8 +13,15 @@ const inter = localFont({
   display: 'swap',
 });
 
+const jetBrainsMono = localFont({
+  src: '../../app/fonts/jetbrains-mono-latin.woff2',
+  weight: '400 600',
+  variable: '--studio-mono',
+  display: 'swap',
+});
+
 export function SiteDocument({ locale, children }: { locale: Language; children: ReactNode }) {
-  return <html lang={locale} className={inter.variable}><body>{children}</body></html>;
+  return <html lang={locale} className={`${inter.variable} ${jetBrainsMono.variable}`}><body>{children}</body></html>;
 }
 
 export function siteMetadata(locale: Language, page: SitePage = 'home'): Metadata {

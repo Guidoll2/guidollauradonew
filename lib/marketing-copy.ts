@@ -7,8 +7,8 @@ const es = {
   brand: 'Ingeniería de IA',
   navLabel: 'Navegación principal',
   web: 'Desarrollo web',
-  webTitle: 'Desarrollo web para empresas y profesionales',
-  webIntro: 'Diseño y desarrollo sitios web, tiendas online y software a medida. Consulta los paquetes y elige según lo que necesitas.',
+  webTitle: 'Desarrollo web a medida',
+  webIntro: 'Desde una landing llave en mano hasta una tienda o una aplicación para tu equipo.',
   privacy: 'Privacidad',
   privacyCopy: [
     'Guido Llauradó utiliza los datos que introduces en el formulario para responder a tu consulta y dar seguimiento a tu proyecto. El envío se realiza a través de un proveedor de correo.',
@@ -49,8 +49,8 @@ const es = {
     name: 'Nombre',
     email: 'Correo profesional',
     company: 'Empresa o actividad profesional',
-    message: '¿En qué necesitas ayuda?',
-    placeholder: 'Por ejemplo, recibimos consultas en WhatsApp y copiamos sus datos a mano al CRM.',
+    message: '¿Qué necesitas desarrollar?',
+    placeholder: 'Por ejemplo, necesito una web donde mis clientes puedan reservar cita.',
     notice: 'Usaré tus datos para responder a tu consulta.',
     send: 'Enviar consulta',
     sending: 'Enviando…',
@@ -59,7 +59,7 @@ const es = {
     invalid: 'Revisa los campos y vuelve a intentarlo.',
   },
   emailLabel: 'Correo',
-  whatsappMessage: 'Hola Guido, me gustaría hablar sobre un proceso que queremos automatizar.',
+  whatsappMessage: 'Hola Guido, me gustaría hablar sobre un proyecto web.',
   whatsappWebMessage: 'Hola Guido, me gustaría hablar sobre un proyecto web.',
 };
 
@@ -72,8 +72,8 @@ const en: MarketingCopy = {
   brand: 'AI engineering',
   navLabel: 'Main navigation',
   web: 'Web development',
-  webTitle: 'Web development for businesses and professionals',
-  webIntro: 'I design and build websites, online stores and custom software. Explore the packages and choose what suits your project.',
+  webTitle: 'Custom web development',
+  webIntro: 'From a turnkey landing page to an online shop or a web app for your team.',
   privacy: 'Privacy',
   privacyCopy: [
     'Guido Llauradó uses the information you enter in the form to respond to your inquiry and follow up on your project. The message is sent through an email provider.',
@@ -114,8 +114,8 @@ const en: MarketingCopy = {
     name: 'Name',
     email: 'Work email',
     company: 'Company or profession',
-    message: 'What do you need help with?',
-    placeholder: 'For example, we get inquiries on WhatsApp and enter the details in our CRM by hand.',
+    message: 'What do you need to build?',
+    placeholder: 'For example, I need a site where clients can book appointments.',
     notice: 'I’ll use your information to respond to your inquiry.',
     send: 'Send inquiry',
     sending: 'Sending…',
@@ -124,7 +124,7 @@ const en: MarketingCopy = {
     invalid: 'Check the fields and try again.',
   },
   emailLabel: 'Email',
-  whatsappMessage: 'Hi Guido, I’d like to discuss a workflow we want to automate.',
+  whatsappMessage: 'Hi Guido, I’d like to discuss a web project.',
   whatsappWebMessage: 'Hi Guido, I’d like to discuss a web project.',
 };
 
@@ -135,8 +135,8 @@ const ca: MarketingCopy = {
   brand: 'Enginyeria d’IA',
   navLabel: 'Navegació principal',
   web: 'Desenvolupament web',
-  webTitle: 'Desenvolupament web per a empreses i professionals',
-  webIntro: 'Dissenyo i desenvolupo webs, botigues en línia i programari a mida. Consulta els paquets i tria el que s’adapti al teu projecte.',
+  webTitle: 'Desenvolupament web a mida',
+  webIntro: 'Des d’una landing clau en mà fins a una botiga en línia o una aplicació per al teu equip.',
   privacy: 'Privacitat',
   privacyCopy: [
     'Guido Llauradó utilitza les dades que introdueixes al formulari per respondre a la teva consulta i fer el seguiment del projecte. El missatge s’envia mitjançant un proveïdor de correu.',
@@ -177,8 +177,8 @@ const ca: MarketingCopy = {
     name: 'Nom',
     email: 'Correu professional',
     company: 'Empresa o activitat professional',
-    message: 'En què necessites ajuda?',
-    placeholder: 'Per exemple, rebem consultes per WhatsApp i en copiem les dades al CRM a mà.',
+    message: 'Què necessites desenvolupar?',
+    placeholder: 'Per exemple, necessito una web on els clients puguin reservar cita.',
     notice: 'Faré servir les teves dades per respondre a la consulta.',
     send: 'Envia la consulta',
     sending: 'S’està enviant…',
@@ -187,7 +187,7 @@ const ca: MarketingCopy = {
     invalid: 'Revisa els camps i torna-ho a provar.',
   },
   emailLabel: 'Correu',
-  whatsappMessage: 'Hola Guido, m’agradaria parlar d’un procés que volem automatitzar.',
+  whatsappMessage: 'Hola Guido, m’agradaria parlar d’un projecte web.',
   whatsappWebMessage: 'Hola Guido, m’agradaria parlar d’un projecte web.',
 };
 

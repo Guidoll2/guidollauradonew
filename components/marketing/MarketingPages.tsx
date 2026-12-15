@@ -86,7 +86,7 @@ export function WebPage({ locale }: { locale: Language }) {
       <section className="site-wrap site-section site-subpage">
         <p className="editorial-label">{d.title}</p>
         <h1>{copy.webTitle}</h1>
-        <p className="site-lead">{d.situations[3][2]}</p>
+        <p className="site-lead">{copy.webIntro}</p>
         <div className="editorial-actions">
           <a className="site-button" href={`${sitePath(locale)}#contact`}>{d.cta}</a>
           <a href={`${sitePath(locale)}#projects`}>{d.nav[1]} ↗</a>
